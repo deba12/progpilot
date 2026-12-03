@@ -95,16 +95,16 @@ class MyDefinition extends MyOp
     public function printStdout(mixed $context = null): void
     {
         echo "_____________________ start def _____________________\n";
-        echo "def id " . $this->varId . " :: \
+        echo "def id " . (string) $this->varId . " :: \
         name = " . htmlentities($this->getName(), ENT_QUOTES, 'UTF-8') . " :: \
         line = " . $this->getLine() . " :: column = " . $this->getColumn() . " :: \
-        ref = " . $this->isType(MyDefinition::TYPE_REFERENCE) . " :: \
-        is_property = " . $this->isType(MyDefinition::TYPE_PROPERTY) . " :: \
-        is_static_property = " . $this->isType(MyDefinition::TYPE_STATIC_PROPERTY) . " :: \
-        is_type_array_element = " . $this->isType(MyDefinition::TYPE_ARRAY_ELEMENT) . " :: \
-        isArray = " . $this->isType(MyDefinition::TYPE_ARRAY) . " :: \
-        is_const = " . $this->isType(MyDefinition::TYPE_CONSTANTE) . " :: \
-        is_iterator = " . $this->isType(MyDefinition::TYPE_ITERATOR) . " :: \
+        ref = " . (string) $this->isType(MyDefinition::TYPE_REFERENCE) . " :: \
+        is_property = " . (string) $this->isType(MyDefinition::TYPE_PROPERTY) . " :: \
+        is_static_property = " . (string) $this->isType(MyDefinition::TYPE_STATIC_PROPERTY) . " :: \
+        is_type_array_element = " . (string) $this->isType(MyDefinition::TYPE_ARRAY_ELEMENT) . " :: \
+        isArray = " . (string) $this->isType(MyDefinition::TYPE_ARRAY) . " :: \
+        is_const = " . (string) $this->isType(MyDefinition::TYPE_CONSTANTE) . " :: \
+        is_iterator = " . (string) $this->isType(MyDefinition::TYPE_ITERATOR) . " :: \
         is_return_def = " . (int) $this->returnDef . " :: \
         blockid = " . $this->getBlockId() . "\n";
 

@@ -32,7 +32,7 @@ Lint (PSR-12 via phpcs 4, also run by GrumPHP as the pre-commit hook; `projects/
 composer lint        # phpcs on package/src, must be clean (errors and warnings)
 composer lint:fix    # phpcbf, whitespace-only autofix
 composer phpstan     # level 6 on package/src (phpstan.neon.dist)
-composer psalm       # errorLevel 5 on package/src (psalm.xml)
+composer psalm       # errorLevel 4 on package/src (psalm.xml)
 composer gate        # lint + phpstan + psalm + tests + composer audit
 ```
 
@@ -46,7 +46,7 @@ Quality gate: run once right before committing, scoped to what changed.
 | `composer.json` (any) | `composer audit` plus the PHPUnit suite on PHP 8.4, 8.5 and 8.6 |
 | docs / yaml / Docker only | nothing |
 
-Static analysis scope and tuning: both tools only cover `package/src` (not `projects/tests` fixtures, which are deliberately vulnerable PHP). There is no baseline file: PHPStan level 6 and Psalm level 5 are clean. Psalm suppresses unused-code checks (public methods are library API) and a few polymorphic PHPCfg property accesses, each with a comment in `psalm.xml`. Raising the levels is the next quality step: `phpstan --level=max` still reports about 2000 findings, mostly untyped parameters and array element types in code that the test suite does not execute.
+Static analysis scope and tuning: both tools only cover `package/src` (not `projects/tests` fixtures, which are deliberately vulnerable PHP). There is no baseline file: PHPStan level 6 and Psalm level 4 are clean. Psalm suppresses unused-code checks (public methods are library API) and a few polymorphic PHPCfg property accesses, each with a comment in `psalm.xml`. Raising the levels is the next quality step: PHPStan level 7 has about 30 findings left and `--level=max` about 1300, Psalm level 3 has about 430. What remains is mostly nullable ids (`MyOp::getId()` is null for the first object created, because `MyOp::$nbObjects` starts at null, and changing that would change the analysis results) and the `int|MyBlock` current block described below.
 
 Typing conventions that the analysers rely on:
 - `Context::getCurrentFunc()`, `getCurrentBlock()`, `getCurrentMyfile()`, `getCurrentMycode()` and `MyDefinition::getCurrentState()` return null when nothing is current. Use the `require*` variant (`requireCurrentFunc()`, ...) when null is a bug: it throws a `LogicException` instead of a null dereference.

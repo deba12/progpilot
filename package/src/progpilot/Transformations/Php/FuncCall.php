@@ -51,9 +51,9 @@ class FuncCall
             "_param" .
             $numParam .
             "_line" .
-            $context->getCurrentLine() .
+            (string) $context->getCurrentLine() .
             "_column" .
-            $context->getCurrentColumn() .
+            (string) $context->getCurrentColumn() .
             "_progpilot";
 
         $myDef = new MyDefinition(

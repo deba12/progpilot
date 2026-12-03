@@ -68,7 +68,7 @@ class State
         MyDefinition $arrayElement,
         array &$defStack
     ): void {
-        $myBlock = $context->getCurrentBlock();
+        $myBlock = $context->requireCurrentBlock();
         $states = [];
         $blockParents = array_merge($myBlock->getParents(), $myBlock->getVirtualParents());
 
@@ -112,7 +112,7 @@ class State
      */
     public static function updateBlocksOfProperty(Context $context, MyProperty $property, array &$defStack): void
     {
-        $myBlock = $context->getCurrentBlock();
+        $myBlock = $context->requireCurrentBlock();
         $states = [];
 
 
@@ -290,6 +290,7 @@ class State
             if ($state->isType(MyDefinition::TYPE_ARRAY)) {
                 foreach ($state->getArrayIndexes() as $oriArrayIndex) {
                     if (!$myState->isArrayIndexExists($oriArrayIndex->index)) {
+                        /** @var MyDefinition $tmpDef */
                         $tmpDef = clone $oriArrayIndex->def;
                         $myState->addArrayIndex($oriArrayIndex->index, $tmpDef);
                     }

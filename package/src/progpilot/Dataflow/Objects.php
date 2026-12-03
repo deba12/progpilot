@@ -17,7 +17,7 @@ use progpilot\Objects\MyClass;
 class Objects
 {
     /**
-     * @var list<MyClass|null>
+     * @var array<int, MyClass|null>
      */
     private array $objects;
 

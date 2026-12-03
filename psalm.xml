@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <psalm
-    errorLevel="5"
+    errorLevel="4"
     resolveFromConfigFile="true"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns="https://getpsalm.org/schema/config"
@@ -34,6 +34,24 @@
                 <file name="package/src/progpilot/Transformations/Php/FuncCall.php" />
             </errorLevel>
         </NullPropertyFetch>
+        <!-- printStdout() methods are debugging helpers, dumping is their purpose -->
+        <ForbiddenCode>
+            <errorLevel type="suppress">
+                <file name="package/src/progpilot/Objects/MyDefState.php" />
+                <file name="package/src/progpilot/Objects/MyDefinition.php" />
+            </errorLevel>
+        </ForbiddenCode>
+        <!-- php-cfg operations are polymorphic: these isset() guard operands that are not set on every kind of operation -->
+        <RedundantCondition>
+            <errorLevel type="suppress">
+                <directory name="package/src/progpilot/Transformations" />
+            </errorLevel>
+        </RedundantCondition>
+        <TypeDoesNotContainType>
+            <errorLevel type="suppress">
+                <directory name="package/src/progpilot/Transformations" />
+            </errorLevel>
+        </TypeDoesNotContainType>
         <!-- false positive: $blocksStack is pushed on ENTER_BLOCK and popped on LEAVE_BLOCK across loop iterations -->
         <NoValue>
             <errorLevel type="suppress">

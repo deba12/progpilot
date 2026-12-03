@@ -144,7 +144,7 @@ abstract class ContextInternalApi
     }
 
     /**
-     * @return list<MyFunction|array<mixed>|Definitions|stdClass>
+     * @return array<mixed>|null
      */
     public function popFromCallStack(): ?array
     {

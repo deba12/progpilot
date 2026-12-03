@@ -81,11 +81,11 @@ class MyDefState extends MyOp
         var_dump($this->typeSanitized);
         echo "objectid :\n";
         var_dump($this->objectId);
-        echo "istypeinstance : '" . $this->isType(MyDefinition::TYPE_INSTANCE) . "'\n";
-        echo "allpropertiestainted : '" . $this->isType(MyDefinition::ALL_PROPERTIES_TAINTED) . "'\n";
-        echo "allarrayelementstainted : '" . $this->isType(MyDefinition::ALL_ARRAY_ELEMENTS_TAINTED) . "'\n";
-        echo "istypearray : '" . $this->isType(MyDefinition::TYPE_ARRAY) . "'\n";
-        echo "istypearrayarray : '" . $this->isType(MyDefinition::TYPE_ARRAY_ARRAY) . "'\n";
+        echo "istypeinstance : '" . (string) $this->isType(MyDefinition::TYPE_INSTANCE) . "'\n";
+        echo "allpropertiestainted : '" . (string) $this->isType(MyDefinition::ALL_PROPERTIES_TAINTED) . "'\n";
+        echo "allarrayelementstainted : '" . (string) $this->isType(MyDefinition::ALL_ARRAY_ELEMENTS_TAINTED) . "'\n";
+        echo "istypearray : '" . (string) $this->isType(MyDefinition::TYPE_ARRAY) . "'\n";
+        echo "istypearrayarray : '" . (string) $this->isType(MyDefinition::TYPE_ARRAY_ARRAY) . "'\n";
 
         foreach ($this->arrayIndexes as $arrayIndex) {
             echo "index :\n";

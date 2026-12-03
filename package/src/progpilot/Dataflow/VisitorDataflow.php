@@ -78,7 +78,7 @@ class VisitorDataflow
 
                         // representations start
                         $hashedValue = $context->requireCurrentFunc()->getName()
-                        . "-" . $context->requireCurrentBlock()->getId();
+                        . "-" . (string) $context->requireCurrentBlock()->getId();
                         $idCfg = hash("sha256", $hashedValue);
                         $context->outputs->cfgAddTextOfMyBlock(
                             $context->getCurrentFunc(),
@@ -106,7 +106,10 @@ class VisitorDataflow
                         }
 
                         // representations start
-                        $idCfg = hash("sha256", $context->requireCurrentFunc()->getName() . "-" . $myBlock->getId());
+                        $idCfg = hash(
+                            "sha256",
+                            $context->requireCurrentFunc()->getName() . "-" . (string) $myBlock->getId()
+                        );
                         $context->outputs->cfgAddTextOfMyBlock(
                             $context->getCurrentFunc(),
                             $idCfg,
@@ -149,7 +152,7 @@ class VisitorDataflow
                         }
 
                         // just to keep array def uptodate
-                        $blocksArrays["" . $myBlock->getId() . ""] = [];
+                        $blocksArrays["" . (string) $myBlock->getId() . ""] = [];
 
                         break;
 
@@ -163,7 +166,10 @@ class VisitorDataflow
                         $context->requireCurrentFunc()->getDefs()->computeKill($myBlock->getId());
 
                         // representations start
-                        $idCfg = hash("sha256", $context->requireCurrentFunc()->getName() . "-" . $myBlock->getId());
+                        $idCfg = hash(
+                            "sha256",
+                            $context->requireCurrentFunc()->getName() . "-" . (string) $myBlock->getId()
+                        );
                         $context->outputs->cfgAddTextOfMyBlock(
                             $context->getCurrentFunc(),
                             $idCfg,
@@ -252,7 +258,8 @@ class VisitorDataflow
                         // representations start
                         $idCfg = hash(
                             "sha256",
-                            $context->requireCurrentFunc()->getName() . "-" . $context->requireCurrentBlock()->getId()
+                            $context->requireCurrentFunc()->getName()
+                                . "-" . (string) $context->requireCurrentBlock()->getId()
                         );
                         $context->outputs->cfgAddTextOfMyBlock(
                             $context->getCurrentFunc(),
@@ -299,7 +306,8 @@ class VisitorDataflow
                         // representations start
                         $idCfg = hash(
                             "sha256",
-                            $context->requireCurrentFunc()->getName() . "-" . $context->requireCurrentBlock()->getId()
+                            $context->requireCurrentFunc()->getName()
+                                . "-" . (string) $context->requireCurrentBlock()->getId()
                         );
                         $context->outputs->cfgAddTextOfMyBlock(
                             $context->getCurrentFunc(),

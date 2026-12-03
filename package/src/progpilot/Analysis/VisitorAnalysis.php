@@ -236,7 +236,7 @@ class VisitorAnalysis
                 // representations start
                 $this->context->outputs->callgraphAddFuncCall(
                     $this->currentMyFunc,
-                    $this->currentMyBlock,
+                    $this->requireCurrentMyBlock(),
                     $myFuncCall,
                     $myClass
                 );
@@ -246,12 +246,12 @@ class VisitorAnalysis
                 foreach ($myFunc->getBlocks() as $myBlock) {
                     $this->context->outputs->callgraphAddChild(
                         $this->currentMyFunc,
-                        $this->currentMyBlock,
+                        $this->requireCurrentMyBlock(),
                         $myBlock
                     );
                     $this->context->outputs->cfgAddEdge(
                         $this->currentMyFunc,
-                        $this->currentMyBlock,
+                        $this->requireCurrentMyBlock(),
                         $myBlock
                     );
                     break;
@@ -259,7 +259,7 @@ class VisitorAnalysis
 
                 $this->context->outputs->callgraphAddFuncCall(
                     $this->currentMyFunc,
-                    $this->currentMyBlock,
+                    $this->requireCurrentMyBlock(),
                     $myFuncCall,
                     $myClass
                 );
@@ -422,7 +422,7 @@ class VisitorAnalysis
                     // "leave block" has popped the callee block normally
                     $blockOfCallee = $this->currentMyBlock;
 
-                    if (!is_null($lastMyBlockCalled) && !is_null($blockOfCallee)) {
+                    if (!is_null($lastMyBlockCalled)) {
                         // we add a new parent and remove the old parents
                         // because the new parent kill the others
                         // see oop/simple13.php
@@ -713,7 +713,7 @@ class VisitorAnalysis
                         $mergedState = HelpersState::mergeDefsBlockIdStates(
                             $vars["chained_results"],
                             $concats,
-                            $this->context->getCurrentBlock()
+                            $this->context->requireCurrentBlock()
                         );
 
                         $myTemp->addState($mergedState);
@@ -1099,6 +1099,7 @@ class VisitorAnalysis
                                         !$ref->isType(MyDefinition::TYPE_ARRAY_ELEMENT)
                                         && !$ref->isType(MyDefinition::TYPE_PROPERTY)
                                     ) {
+                                        /** @var MyDefinition $refbis */
                                         $refbis = clone $ref;
                                         $refbis->setBlockId($variable->getBlockId());
                                         $refbis->setLine($variable->getLine());
@@ -1163,7 +1164,7 @@ class VisitorAnalysis
                             $mergedState = HelpersState::mergeDefsBlockIdStates(
                                 $opDataVar["chained_results"],
                                 $concatValues,
-                                $this->context->getCurrentBlock()
+                                $this->context->requireCurrentBlock()
                             );
 
                             $def->addState($mergedState);
@@ -1207,7 +1208,7 @@ class VisitorAnalysis
                             $mergedState = HelpersState::mergeDefsBlockIdStates(
                                 $opExprData["chained_results"],
                                 $concatValues,
-                                $this->context->getCurrentBlock()
+                                $this->context->requireCurrentBlock()
                             );
 
                             if (!is_null($opVarData) && isset($opVarData["chained_results"])) {
@@ -1402,7 +1403,7 @@ class VisitorAnalysis
                                 $mergedState = HelpersState::mergeDefsBlockIdStates(
                                     $valuesDef,
                                     [],
-                                    $this->context->getCurrentBlock()
+                                    $this->context->requireCurrentBlock()
                                 );
 
                                 $newEle->addState($mergedState);
@@ -1453,6 +1454,7 @@ class VisitorAnalysis
 
                                             foreach ($arrayIndexes as $arrayIndex) {
                                                 // simulate argument operation
+                                                /** @var MyDefinition $newdef */
                                                 $newdef = clone $arrayIndex->def;
                                                 $newdef->removeType(MyDefinition::TYPE_ARRAY_ELEMENT);
 

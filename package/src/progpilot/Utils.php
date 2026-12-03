@@ -141,7 +141,7 @@ class Utils
             foreach ($array as $index => $value) {
                 if (isset($array[$index])) {
                     if (is_string($index)) {
-                        $print .= "[\"" . Utils::encodeCharacters((string) $index) . "\"]";
+                        $print .= "[\"" . Utils::encodeCharacters($index) . "\"]";
                     } else {
                         $print .= "[" . Utils::encodeCharacters((string) $index) . "]";
                     }

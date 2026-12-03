@@ -101,7 +101,7 @@ class MyCode
                         echo "Opcodes::ENTER_BLOCK\n";
 
                         $myBlock = $instruction->getProperty(MyInstruction::MYBLOCK);
-                        echo "id = " . $myBlock->getId() . "\n";
+                        echo "id = " . (string) $myBlock->getId() . "\n";
 
                         break;
 
@@ -109,7 +109,7 @@ class MyCode
                         echo "Opcodes::LEAVE_BLOCK\n";
 
                         $myBlock = $instruction->getProperty(MyInstruction::MYBLOCK);
-                        echo "id = " . $myBlock->getId() . "\n";
+                        echo "id = " . (string) $myBlock->getId() . "\n";
 
                         break;
 

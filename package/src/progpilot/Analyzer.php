@@ -197,7 +197,7 @@ class Analyzer
     {
         $filename = $context->inputs->getFile();
 
-        if (!file_exists($filename) && is_null($context->inputs->getCode())) {
+        if (!file_exists((string) $filename) && is_null($context->inputs->getCode())) {
             Utils::printWarning(
                 $context,
                 Lang::FILE_DOESNT_EXIST . " (" . Utils::encodeCharacters($filename) . ")"
@@ -330,7 +330,7 @@ class Analyzer
     {
         $currentMemoryLimit = ini_get("memory_limit");
         if (!$currentMemoryLimit) {
-            $currentMemoryLimit = 0;
+            $currentMemoryLimit = "0";
         }
 
         $bytes = HelpersAnalysis::getBytes($currentMemoryLimit);
